@@ -122,4 +122,4 @@ with app.app_context():
    if r['sheet'] not in entry['sources']:entry['sources'].append(r['sheet'])
   for code,entry in grouped.items():db.session.add(Cabinet(code=code,**entry))
   db.session.commit()
-if _name_=='_main_':app.run(debug=False)
+if __name__=='__main__':app.run(debug=False)
