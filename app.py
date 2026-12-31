@@ -7,7 +7,7 @@ from sqlalchemy import UniqueConstraint
 from werkzeug.security import generate_password_hash,check_password_hash
 from openpyxl import load_workbook
 import xlrd
-app=Flask(__name__);app.secret_key=os.environ.get('SECRET_KEY',os.urandom(32))
+app=Flask(_name_);app.secret_key=os.environ.get('SECRET_KEY',os.urandom(32))
 url=os.environ.get('DATABASE_URL','sqlite:///armarios.db').replace('postgres://','postgresql://',1)
 app.config.update(SQLALCHEMY_DATABASE_URI=url,SQLALCHEMY_TRACK_MODIFICATIONS=False,MAX_CONTENT_LENGTH=20*1024*1024,SESSION_COOKIE_HTTPONLY=True,SESSION_COOKIE_SAMESITE='Lax',SESSION_COOKIE_SECURE=os.environ.get('HTTPS_ONLY')=='1')
 db=SQLAlchemy(app)
@@ -73,7 +73,10 @@ def authorized():return bool(session.get('uid'))
 @app.before_request
 def protect():
  if request.endpoint in ('login','static') or request.path=='/health':return
- if not authorized():return jsonify(error='Login necessário'),401 if request.path.startswith('/api/') else redirect('/login')
+ if not authorized():
+  if request.path.startswith('/api/'):
+   return jsonify(error='Login necessário'), 401
+  return redirect('/login')
 @app.route('/login',methods=['GET','POST'])
 def login():
  if request.method=='POST':
@@ -109,7 +112,7 @@ with app.app_context():
  if admin and password and not User.query.filter_by(username=admin).first():db.session.add(User(username=admin,password=generate_password_hash(password),role='admin'));db.session.commit()
  if not Cabinet.query.first():
   import pathlib
-  seed=json.loads((pathlib.Path(__file__).parent/'seed.json').read_text(encoding='utf-8'))
+  seed=json.loads((pathlib.Path(_file_).parent/'seed.json').read_text(encoding='utf-8'))
   # BASE first, LIS adds fields absent from BASE, never replaces address/coordinates
   grouped={}
   for r in seed:
@@ -119,4 +122,4 @@ with app.app_context():
    if r['sheet'] not in entry['sources']:entry['sources'].append(r['sheet'])
   for code,entry in grouped.items():db.session.add(Cabinet(code=code,**entry))
   db.session.commit()
-if __name__=='__main__':app.run(debug=False)
+if _name_=='_main_':app.run(debug=False)
