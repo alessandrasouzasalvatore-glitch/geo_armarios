@@ -7,7 +7,7 @@ from sqlalchemy import UniqueConstraint
 from werkzeug.security import generate_password_hash,check_password_hash
 from openpyxl import load_workbook
 import xlrd
-app=Flask(_name_);app.secret_key=os.environ.get('SECRET_KEY',os.urandom(32))
+app=Flask(__name__);app.secret_key=os.environ.get('SECRET_KEY',os.urandom(32))
 url=os.environ.get('DATABASE_URL','sqlite:///armarios.db').replace('postgres://','postgresql://',1)
 app.config.update(SQLALCHEMY_DATABASE_URI=url,SQLALCHEMY_TRACK_MODIFICATIONS=False,MAX_CONTENT_LENGTH=20*1024*1024,SESSION_COOKIE_HTTPONLY=True,SESSION_COOKIE_SAMESITE='Lax',SESSION_COOKIE_SECURE=os.environ.get('HTTPS_ONLY')=='1')
 db=SQLAlchemy(app)
