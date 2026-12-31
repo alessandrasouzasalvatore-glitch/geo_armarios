@@ -112,7 +112,7 @@ with app.app_context():
  if admin and password and not User.query.filter_by(username=admin).first():db.session.add(User(username=admin,password=generate_password_hash(password),role='admin'));db.session.commit()
  if not Cabinet.query.first():
   import pathlib
-  seed=json.loads((pathlib.Path(_file_).parent/'seed.json').read_text(encoding='utf-8'))
+  seed=json.loads((pathlib.Path(__file__).parent/'seed.json').read_text(encoding='utf-8'))
   # BASE first, LIS adds fields absent from BASE, never replaces address/coordinates
   grouped={}
   for r in seed:
